@@ -20,7 +20,7 @@ service cloud.firestore {
       allow delete: if mine(uid);
     }
 
-    // Leaderboard: everyone reads, each player writes only their own row.
+    // Leaderboard: everyone reads, each player writes only their own row, the owner can remove one.
     match /scores/{uid} {
       allow read: if true;
       allow create, update: if mine(uid)
@@ -33,7 +33,7 @@ service cloud.firestore {
         && request.resource.data.best >= 0
         && request.resource.data.broke is number
         && request.resource.data.added is number;
-      allow delete: if mine(uid);
+      allow delete: if mine(uid) || owner();
     }
 
     // Invites: a brand-new player names who invited them, once. They mark it ready
@@ -90,7 +90,8 @@ service cloud.firestore {
     match /grants/{id} {
       allow read: if owner() || (request.auth != null && resource.data.to == request.auth.uid);
       allow create: if owner()
-        && request.resource.data.keys().hasOnly(['to', 'chips', 'at'])
+        && request.resource.data.keys().hasOnly(['to', 'chips', 'at', 'reset'])
+        && (!('reset' in request.resource.data) || request.resource.data.reset == true)
         && request.resource.data.to is string
         && request.resource.data.chips is number
         && request.resource.data.chips >= -1000000000
