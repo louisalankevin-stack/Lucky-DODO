@@ -6,6 +6,7 @@ export default {
   authDomain: "",
   projectId: "",
   appId: "",
+  measurementId: "",
 
   // An email address players can write to. It is shown on the privacy page.
   contact: ""

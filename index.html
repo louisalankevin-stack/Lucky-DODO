@@ -209,7 +209,8 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 <div class="form" id="inbox"><button id="google" type="button" style="background:#fff;color:#26131f">Continue with Google</button><form class="form" id="mail"><label>Email<input id="em" type="email" autocomplete="email" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label><button class="go" id="login">Sign in</button><button id="join" type="button">Create an account</button><button id="forgot" type="button" style="background:none;color:var(--soft)">Forgot password?</button></form></div>
 <div class="form" id="me" hidden><form class="form" id="nameform"><label>Your nickname<input id="nick" maxlength="16" autocomplete="off" placeholder="Everyone can see it"></label><button class="go" id="post">Save nickname</button></form><button id="leave" type="button">Sign out</button><button id="wipe" type="button" style="background:none;color:#ff9c8a">Delete my account</button></div>
 <p id="say2" role="status"></p><p style="font-size:14px;color:var(--soft)">By joining you accept the <a href="privacy.html" style="color:var(--gold)">privacy page</a>. For adults, 18 and over.</p></section></div></div>
-<footer style="margin-top:28px;font-size:14px;color:var(--soft);text-align:center">Play chips only, with no cash value. For adults, 18 and over. <a href="privacy.html" style="color:var(--gold)">Privacy</a></footer>
+<footer style="margin-top:28px;font-size:14px;color:var(--soft);text-align:center">Play chips only, with no cash value. For adults, 18 and over. <a href="privacy.html" style="color:var(--gold)">Privacy</a> <button id="ask" type="button" hidden style="background:none;color:var(--gold);font-size:14px;font-weight:400;text-decoration:underline;padding:0 8px">Visit counting</button></footer>
+<div id="count" role="region" aria-label="Visit counting" hidden style="position:fixed;z-index:30;left:12px;right:12px;bottom:78px;max-width:460px;margin:auto;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 10px 40px #000a;display:grid;gap:10px"><p>Can we count your visit with Google Analytics? It uses cookies. The game works the same if you say no. <a href="privacy.html" style="color:var(--gold)">Privacy</a></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button id="cno" type="button">No thanks</button><button id="cyes" type="button">Yes, count me</button></div></div>
 </main>
 <script>{
 const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en'),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -479,10 +480,15 @@ async function onUser(u){
   uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;gone=fresh?0:best.t;ui();if(fresh){touch();push()}
   if(!S.name)tell('You’re in. Pick a nickname to join the leaderboard.');
 }
+// visit counting starts only after a yes; the choice stays in this browser
+const CK='lucky-dodo-count';let stats=null,appRef=null;
+const counting=async on=>{try{localStorage.setItem(CK,on?'yes':'no')}catch{}$('count').hidden=true;
+  try{if(stats)F$.setAnalyticsCollectionEnabled(stats,on);else if(on&&await F$.isSupported())stats=F$.getAnalytics(appRef)}catch{}};
+$('cyes').onclick=()=>counting(true);$('cno').onclick=()=>counting(false);$('ask').onclick=()=>$('count').hidden=false;
 async function connect(){
   const off=()=>{if(!all){state='off';if(!busy)board()}},slow=setTimeout(off,10000);
   try{const cfg=(await import('./config.js')).default;if(!cfg?.apiKey)throw 0;F$=await import('./firebase.js');
-    const app=F$.initializeApp(cfg);db=F$.getFirestore(app);auth=F$.getAuth(app);F$.onAuthStateChanged(auth,onUser);
+    const app=appRef=F$.initializeApp(cfg);if(cfg.measurementId){$('ask').hidden=false;let c=null;try{c=localStorage.getItem(CK)}catch{}c==='yes'?counting(true):c||($('count').hidden=false)}db=F$.getFirestore(app);auth=F$.getAuth(app);F$.onAuthStateChanged(auth,onUser);
     F$.onSnapshot(F$.query(F$.collection(db,'scores'),F$.orderBy('best','desc'),F$.limit(20)),s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(slow);all=s.docs.map(x=>clean(x.id,x.data()));state='ok';if(!busy)board()},()=>{clearTimeout(slow);off()});
   }catch{clearTimeout(slow);off()}
 }
