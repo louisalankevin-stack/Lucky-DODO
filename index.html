@@ -51,7 +51,7 @@ header svg{flex:none}#home{background:none;display:flex;align-items:center;gap:8
 .bank>*{flex:none}.bank{flex:none}
 #top{max-width:1180px;margin:auto;padding:4px 16px 14px;display:grid;gap:10px}#top label{font-weight:600}#top .q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#top .f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#top .f button{padding-inline:20px;background:var(--mint);color:#04321f;font-weight:800}@media(min-width:900px){#top{max-width:460px;margin-right:max(16px,calc(50% - 574px))}}
 .bank b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;display:block}.bank span{white-space:nowrap;font-size:13px;color:var(--soft)}
-@media(max-width:399px){.word{display:none}}#who{width:46px;flex:none;padding:0;display:grid;place-items:center}#who.in{background:var(--gold);color:#3a1204;border-radius:50%}#who b{font-size:20px;font-weight:800}
+@media(max-width:399px){.word{display:none}}#who{width:46px;flex:none;padding:0;display:grid;place-items:center}#who.in{background:none;border-radius:50%}#who b{font-size:20px;font-weight:800}
 #snd{flex:none;width:46px;padding:0;display:grid;place-items:center}#snd[aria-pressed=false] .w{display:none}
 nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#1d0c23;border-top:1px solid #ffffff1c;display:flex;padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
 @media(max-width:899px){nav button{letter-spacing:-.03em!important}}nav button{flex:1 1 auto;letter-spacing:-.01em;background:none;color:var(--soft);font-size:13px;min-height:52px;padding:0;display:grid;justify-items:center;align-content:center;gap:2px}
@@ -201,6 +201,9 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 <div class="bets" id="bets" role="group" aria-label="Bet size"></div><p id="odds"></p><button id="how2" style="min-height:44px;font-size:15px">Rules for this game</button></div></div>
 <div class="two"><section class="box"><div class="head"><h3>Your last plays</h3></div><div class="plays"></div></section><section class="box"><div class="head"><h3>Top players</h3></div><div class="mini"></div></section></div></div>
 <style>
+.av{display:block;border-radius:50%}.row:has(.av){grid-template-columns:22px 42px minmax(0,1fr) auto!important}.row .av{width:42px!important;height:42px!important}.podium .av{border:4px solid #fff3e6;margin-bottom:8px!important;aspect-ratio:1!important}#who .av{width:46px;height:46px;border:3px solid var(--gold)}#ava .av{width:100%;height:100%}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}.pics button{padding:0;aspect-ratio:1;border-radius:50%;background:none;min-height:0}.pics img{width:100%;height:100%;display:block;border-radius:50%}.pics button[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:1px}
+.dress{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--dark);border-radius:14px;padding:14px}.dress #big .av{width:clamp(96px,29vw,132px);height:clamp(96px,29vw,132px)}.dress .pk{display:grid;gap:4px}.pk div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;font-weight:600;font-size:14px}.pk button{padding:0;min-height:44px;font-size:20px}@media(max-width:359px){.dress{grid-template-columns:1fr;justify-items:center}}
 .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:6px 10px;border-radius:10px}.row:nth-child(odd){background:#ffffff0b}
 .row b{font-variant-numeric:tabular-nums}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.row small{display:block;font-size:13px;color:var(--soft);font-weight:400}
 .row.me{box-shadow:inset 0 0 0 2px var(--gold)}.row .up{color:var(--mint)}.row svg{width:26px;height:26px;color:var(--gold)}.row button{font-size:14px;padding-inline:12px;margin-left:10px}
@@ -212,11 +215,16 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 .form{display:grid;gap:10px}.form label{font-weight:600;display:grid;gap:6px}#say2{color:var(--mint);font-weight:600}
 </style>
 <div id="ranks"><h1 style="font-size:36px">Leaderboard</h1><p style="color:var(--soft)">Ranked by the biggest win in a single play.</p>
+<style>.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--dark);border-radius:14px;padding:5px;margin-top:14px;max-width:420px}.seg button{background:none;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--gold);color:#3a1204;font-weight:800}
+#fbox{display:grid;gap:14px;margin-bottom:14px;background:linear-gradient(110deg,#6a1f7a,#c2255f)}#fbox p{color:#ffe3ef}#fcode{font:400 30px/1 Chango,Outfit,sans-serif;letter-spacing:.08em;color:#ffd98f}#fbox .mine,#fbox form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}#fbox button{background:var(--gold);color:#3a1204;font-weight:800;padding-inline:18px}#fbox input{text-transform:uppercase}#fsay{font-weight:600;color:#fff!important}
+@media(min-width:700px){#fin{grid-template-columns:1fr 1fr!important}}</style>
+<div class="seg" role="group" aria-label="Which leaderboard"><button id="s-all" aria-pressed="true">Everyone</button><button id="s-fr" aria-pressed="false">Friends</button></div>
 <div class="podium" id="podium"></div>
+<section class="box" id="fbox" hidden><div><h2>Your private board</h2><p id="fintro"></p></div><div id="fin" style="display:grid;gap:14px"><div class="mine"><div><p>Your friend code</p><b id="fcode">······</b></div><button id="fshare" type="button">Share</button></div><form id="fadd"><label for="fc" style="grid-column:1/-1;font-weight:600">Add a friend by code</label><input id="fc" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Like K7M2QX"><button id="fgo">Add</button></form></div><p id="fsay" role="status"></p></section>
 <div class="two" style="margin-top:0"><section class="box"><div id="rows"></div></section>
 <section class="box form"><h2 id="acct" style="scroll-margin-top:84px">Your account</h2><div id="card" hidden style="display:flex;gap:12px;align-items:center;background:var(--dark);border:2px solid var(--gold);border-radius:14px;padding:12px"><b id="ava" style="width:52px;height:52px;border-radius:50%;background:var(--gold);color:#3a1204;display:grid;place-items:center;font-size:26px;flex:none"></b><div><b id="cname" style="font-size:19px"></b><p id="cmail" style="font-size:14px;color:var(--soft);overflow-wrap:anywhere"></p><p style="font-size:14px;color:var(--mint);font-weight:600">Signed in</p></div></div><p id="mine"></p>
 <div class="form" id="inbox"><button id="google" type="button" style="background:#fff;color:#26131f">Continue with Google</button><form class="form" id="mail"><label>Email<input id="em" type="email" autocomplete="email" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label><button class="go" id="login">Sign in</button><button id="join" type="button">Create an account</button><button id="forgot" type="button" style="background:none;color:var(--soft)">Forgot password?</button></form></div>
-<div class="form" id="me" hidden><form class="form" id="nameform"><label>Your nickname<input id="nick" maxlength="16" autocomplete="off" placeholder="Everyone can see it"></label><button class="go" id="post">Save nickname</button></form><button id="leave" type="button">Sign out</button><button id="wipe" type="button" style="background:none;color:#ff9c8a">Delete my account</button></div>
+<div class="form" id="me" hidden><h3>Your avatar</h3><div class="dress"><div id="big"></div><div class="pk" id="pick"></div></div><button id="luck" type="button">Surprise me</button><h3>Or pick a picture</h3><div class="pics" id="pics"></div><p style="font-size:13px;color:var(--soft)">Pictures by Lisa Wischofsky, Pablo Stanley and Davis Uche. <a href="privacy.html#credits" style="color:var(--gold)">Credits</a></p><form class="form" id="nameform"><label>Your nickname<input id="nick" maxlength="16" autocomplete="off" placeholder="Everyone can see it"></label><button class="go" id="post">Save nickname</button></form><button id="leave" type="button">Sign out</button><button id="wipe" type="button" style="background:none;color:#ff9c8a">Delete my account</button></div>
 <p id="say2" role="status"></p><p style="font-size:14px;color:var(--soft)">By joining you accept the <a href="privacy.html" style="color:var(--gold)">privacy page</a>. For adults, 18 and over.</p></section></div></div>
 <style>
 .help{display:grid;gap:14px;margin-top:16px}.rules{display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px}.rules h2{display:flex;align-items:center;gap:10px}.rules h2 svg{width:28px;height:28px;color:var(--gold);flex:none}
@@ -225,10 +233,11 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 </style>
 <div id="help"><h1 style="font-size:36px">Rules</h1><p style="color:var(--soft)">Everything is played with free chips. They have no cash value.</p>
 <div class="help"><section class="box rules key"><h2><svg aria-hidden="true"><use href="#chip"/></svg>Your chips</h2><ul><li>You start with <b>1,000</b> chips.</li><li>Run out and you get 1,000 more for free.</li><li>Tap a chip, or tap the bet number and type any amount from 10.</li><li><b>½</b> halves your bet, <b>2×</b> doubles it, and All in bets everything.</li></ul></section>
-<section class="box rules key"><h2><svg aria-hidden="true"><use href="#host"/></svg>Your account</h2><ul><li>Open <b>Ranks</b> to join. Use Google, or an email and a password.</li><li>Your chips then follow you to any phone or computer.</li><li>No account? You can still play every game as a guest, but only on that device.</li><li>You can delete your account in Ranks at any time.</li></ul><button id="how3">Sign in or join</button></section>
+<section class="box rules key"><h2><svg aria-hidden="true"><use href="#host"/></svg>Your account</h2><ul><li>Open <b>Ranks</b> to join. Use Google, or an email and a password.</li><li>Your chips then follow you to any phone or computer.</li><li>No account? You can still play every game as a guest, but only on that device.</li><li>Dress up your dodo <b>avatar</b> with hats and glasses, or pick a picture, in Ranks.</li><li>You can delete your account in Ranks at any time.</li></ul><button id="how3">Sign in or join</button></section>
 <section class="box rules key"><h2><svg aria-hidden="true"><use href="#gem"/></svg>Daily chips</h2><ul><li>Players with an account can claim free chips in the lobby every day.</li><li>The gift grows from <b>500</b> on day 1 to <b>5,000</b> on day 7, then starts again.</li><li>You can claim again after 20 hours. Wait more than 48 and your streak goes back to day 1.</li></ul></section>
 <section class="box rules key"><h2><svg aria-hidden="true"><use href="#i-board"/></svg>Leaderboard</h2><ul><li>Players are ranked by their <b>biggest win</b> in a single play.</li><li>Sign in and pick a nickname to join. Your records go up by themselves.</li><li>Everyone can see your nickname, so don’t use your full name.</li></ul></section><!--/ACCOUNT-->
 <section class="box rules key"><h2><svg aria-hidden="true"><use href="#chip"/></svg>Invite friends</h2><ul><li>Sign in, then tap <b>Share my link</b> in the lobby.</li><li>A friend who makes a new account with your link gets <b>1,000</b> extra chips.</li><li>You get <b>2,000</b> when they’ve played 5 rounds, for up to 20 friends.</li></ul></section>
+<section class="box rules key"><h2><svg aria-hidden="true"><use href="#host"/></svg>Friends board</h2><ul><li>Open Ranks and tap <b>Friends</b> for a board with only people you add.</li><li>Share your code or link, or type a friend’s code.</li><li>You both show up on each other’s boards. Either of you can remove the other.</li></ul></section>
 <h2 class="sub">Rules for each game</h2><section class="box rules" id="r-slots"><h2><svg aria-hidden="true"><use href="#i-slots"/></svg>Slots</h2><ul><li>Match three pictures on the <b>middle line</b>.</li><li>Three dodos pay the most, <b>×150</b>. Then gems ×40, coconuts ×20, pineapples ×10 and letchis ×6.</li><li>Exactly two letchis gives your bet back.</li></ul><button data-g="slots">Play Slots</button></section><section class="box rules" id="r-jack"><h2><svg aria-hidden="true"><use href="#i-jack"/></svg>Blackjack</h2><ul><li>Get closer to <b>21</b> than the dealer without going over.</li><li>Hit takes a card. Stand keeps your hand.</li><li>Double doubles your bet for one last card.</li><li>Split turns two cards of the same value into two hands, with a second equal bet. Once per round.</li><li>An ace with a 10, jack, queen or king in your first two cards pays <b>3 to 2</b>. The dealer stops at 17.</li></ul><button data-g="jack">Play Blackjack</button></section><section class="box rules" id="r-wheel"><h2><svg aria-hidden="true"><use href="#i-wheel"/></svg>Roulette</h2><ul><li>Pick a chip size, tap the board to place chips, then spin.</li><li>A single number pays back <b>×36</b>. A dozen pays back ×3.</li><li>Red, black, odd, even, 1–18 and 19–36 pay back ×2.</li><li>On zero, only a bet on 0 wins.</li></ul><button data-g="wheel">Play Roulette</button></section><section class="box rules" id="r-fly"><h2><svg aria-hidden="true"><use href="#i-fly"/></svg>Dodo flight</h2><ul><li>The multiplier climbs while the dodo flies.</li><li>Tap <b>Cash out</b> before he falls to win your bet times the number shown.</li><li>If he falls first, you lose the bet.</li></ul><button data-g="fly">Play Dodo flight</button></section><section class="box rules" id="r-hilo"><h2><svg aria-hidden="true"><use href="#i-hilo"/></svg>Hi-Lo</h2><ul><li>Guess if the next card is higher or lower. King is highest, ace is lowest.</li><li>Each right guess grows your multiplier. Cash out any time after the first one.</li><li><b>One wrong guess</b> and you lose the bet.</li><li>Skip card swaps the card for free.</li></ul><button data-g="hilo">Play Hi-Lo</button></section></div></div>
 <footer style="margin-top:28px;font-size:14px;color:var(--soft);text-align:center">Play chips only, with no cash value. For adults, 18 and over. <a href="privacy.html" style="color:var(--gold)">Privacy</a> <button id="ask" type="button" hidden style="background:none;color:var(--gold);font-size:14px;font-weight:400;text-decoration:underline;padding:0 8px">Visit counting</button></footer>
 <div id="count" role="region" aria-label="Visit counting" hidden style="position:fixed;z-index:30;left:12px;right:12px;bottom:78px;max-width:460px;margin:auto;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 10px 40px #000a;display:grid;gap:10px"><p>Can we count your visit with Google Analytics? It uses cookies. The game works the same if you say no. <a href="privacy.html" style="color:var(--gold)">Privacy</a></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button id="cno" type="button">No thanks</button><button id="cyes" type="button">Yes, count me</button></div></div>
@@ -237,7 +246,7 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='lucky-dodo-1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let S={chips:1000,bet:50,best:0,pend:0,snd:true,game:'slots',board:[],view:'lobby',log:[],broke:0,added:0,used:[],name:'',pid:'',t:0,plays:0,invited:0},busy=false;
+let S={chips:1000,bet:50,best:0,pend:0,snd:true,game:'slots',board:[],view:'lobby',log:[],broke:0,added:0,av:'',used:[],name:'',pid:'',t:0,plays:0,invited:0,code:''},busy=false;
 const DEF=JSON.stringify(S);let slot=KEY;const save=()=>{try{localStorage.setItem(slot,JSON.stringify(S))}catch{}};
 // sound
 let ac;const beep=(f,d=.08,v=.05,type='triangle',at=0)=>{if(!S.snd)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
@@ -456,18 +465,54 @@ hshow();
 // accounts, leaderboard and daily chips (Firebase). Without config.js filled in, the games still work for guests
 let F$=null,db=null,auth=null,uid='',all=null,state='wait',gift={at:0,streak:0},gone=0,timer=0;
 const DAILY=[500,750,1000,1500,2000,3000,5000],HOUR=36e5;
-const clean=(id,d)=>({id,name:String(d?.name??'').slice(0,16)||'Someone',best:Math.max(0,+d?.best||0),broke:Math.max(0,+d?.broke||0),added:Math.max(0,+d?.added||0)});
-const rowOf=(p,i)=>`<div class="row ${p.id===uid?'me':''}"><b>${i+1}</b><span>${esc(p.name)}<small>${p.broke?`Went broke ${fmt(p.broke)}×`:'Never went broke'}${p.added?` · added ${fmt(p.added)} chips`:''}</small></span><b class="up">${fmt(p.best)}</b></div>`;
+// avatars: five digits for body, hat, eyes, neck and background
+const BODY=['#6f9fd0','#ff6b5e','#3fcf9a','#b07cf0','#ffb53d','#ff8fc0','#8a94a8','#f5efe2'],BACK=['#ffd27a','#7a1b62','#0c7a6d','#16306e','#ff7a4a','#c2185b','#2c1236','#8fdcff'];
+const HATS=['','<g transform="rotate(9 66 6)"><path d="M46 6h42v5H46z" fill="#1c0b22"/><path d="M53-17h28V7H53z" fill="#2b1234"/><path d="M53 0h28v6H53z" fill="#ff5f45"/></g>',
+ '<path d="M52 8l-3-20 10 9 8-13 8 13 10-9-3 20z" fill="#ffc04d" stroke="#b86f12" stroke-width="1.500"/><g fill="#e8264a"><circle cx="58" cy="3" r="2"/><circle cx="67" cy="1" r="2.500"/><circle cx="76" cy="3" r="2"/></g>',
+ '<path d="M50 11q2-20 18-19 15 1 16 17z" fill="#e23a2e"/><path d="M80 5q16 0 22 8-12 1-23-3z" fill="#a3172f"/><circle cx="68" cy="-8" r="2.500" fill="#fff3e6"/>',
+ '<path d="M54 9L68-19 82 9z" fill="#3fe3a4"/><path d="M58 1l20-2M62-7l10-1" stroke="#ff5f9a" stroke-width="4"/><circle cx="68" cy="-18" r="4.500" fill="#ffc04d"/>',
+ '<ellipse cx="68" cy="8" rx="28" ry="6" fill="#e0b25c"/><path d="M54 7q0-19 14-19t14 19z" fill="#f0cd80"/><path d="M54 3h28v5H54z" fill="#c2185b"/>',
+ '<g transform="translate(58 4)"><g fill="#ff8fc0"><circle cx="0" cy="-7" r="5"/><circle cx="7" cy="-2" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-5" cy="6" r="5"/><circle cx="-7" cy="-2" r="5"/></g><circle r="4" fill="#ffd23f"/></g>'];
+const EYES=['','<path d="M60 14h18q2 12-8 12-10 0-10-12zM80 14h9q1 9-4 9-5 0-5-9z" fill="#14060f"/><path d="M50 15h12M77 16h5" stroke="#14060f" stroke-width="3"/><path d="M64 17l5 0" stroke="#fff" stroke-width="2" opacity=".7"/>',
+ '<circle cx="69" cy="20" r="9" fill="#ffffff40" stroke="#ffc04d" stroke-width="2.500"/><path d="M60 19l-9-3M78 20l5 1" stroke="#ffc04d" stroke-width="2.500"/>',
+ '<circle cx="69" cy="20" r="9" fill="#ffffff30" stroke="#fff3e6" stroke-width="2.500"/><path d="M62 27q-6 12-3 22" stroke="#fff3e6" stroke-width="1.500" fill="none"/>',
+ '<path d="M54 8l30 14" stroke="#14060f" stroke-width="3"/><circle cx="69" cy="20" r="8.500" fill="#14060f"/>'];
+const NECK=['','<path d="M64 43l-12-7v15zM64 43l12-7v15z" fill="#ff5f45"/><circle cx="64" cy="43" r="4" fill="#ffc04d"/>','<path d="M50 40q14 18 27 2" stroke="#ffc04d" stroke-width="4" fill="none" stroke-dasharray="5 1.500"/><circle cx="64" cy="54" r="5.500" fill="#ffc04d" stroke="#b86f12" stroke-width="1.500"/>','<path d="M49 36q15 12 29 1l1 9q-16 11-32 0z" fill="#e23a2e"/><path d="M54 46l-6 18 9 1 4-16z" fill="#a3172f"/>'];
+const PARTS=[['Colour',BODY.length],['Hat',HATS.length],['Eyes',EYES.length],['Neck',NECK.length],['Background',BACK.length]];
+const PICS=24,isPic=a=>/^p\d\d$/.test(a||'')&&+a.slice(1)<PICS;
+const okAv=a=>isPic(a)||/^\d{5}$/.test(a||'')&&PARTS.every(([,n],i)=>+a[i]<n),freeAv=id=>{const h=sum0(String(id));return`${h%8}000${(h>>>4)%8}`},sum0=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt())>>>0;return h};
+const avatar=a=>{if(isPic(a))return`<svg class="av" viewBox="0 0 96 96" aria-hidden="true"><image href="avatars/${a}.png" width="96" height="96"/></svg>`;const[b,h,e,n,g]=[...a].map(Number);return`<svg class="av" viewBox="26 -26 82 82" aria-hidden="true"><path d="M26-26h82v82H26z" fill="${BACK[g]}"/><path d="M16 56c0-18 20-22 34-18 6-4 4-12 6-19 3-11 22-13 27 0 3 9-3 14-7 20-3 6 3 12 1 22-3 16-16 23-31 23S16 74 16 56z" fill="${BODY[b]}"/><path d="M59 40q5-6 4-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".35"/><path d="M76 17c13-3 22 5 20 21-4-4-8-5-12-4-6 1-11-1-12-6z" fill="#ffc857"/><path d="M96 38c-4-4-8-5-12-4-6 1-11-1-12-6 8 3 17 1 24 10z" fill="#e88a2a"/><circle cx="69" cy="20" r="5.500" fill="#fff"/><circle cx="71" cy="20" r="2.800" fill="#26131f"/>${NECK[n]}${HATS[h]}${EYES[e]}</svg>`};
+const myAv=()=>okAv(S.av)?S.av:freeAv(uid);
+const clean=(id,d)=>({id,name:String(d?.name??'').slice(0,16)||'Someone',best:Math.max(0,+d?.best||0),broke:Math.max(0,+d?.broke||0),added:Math.max(0,+d?.added||0),av:okAv(d?.av)?d.av:freeAv(id)});
+const rowOf=(p,i,edit)=>`<div class="row ${p.id===uid?'me':''}"><b>${i+1}</b>${avatar(p.av)}<span>${esc(p.name)}<small>${p.broke?`Went broke ${fmt(p.broke)}×`:'Never went broke'}${p.added?` · added ${fmt(p.added)} chips`:''}</small></span>${edit&&p.id!==uid?`<div><b class="up">${fmt(p.best)}</b><button data-f="${esc(p.id)}">${drop===p.id?'Sure?':'Remove'}</button></div>`:`<b class="up">${fmt(p.best)}</b>`}</div>`;
+// friends: a friendship is one document for two players. Creating it needs the other person's code
+const FK='lucky-dodo-friend',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MAXF=50;let ftab=false,drop='',links=[],fscore={},stopF=null,wantF='';
+try{const f=(new URLSearchParams(location.search).get('f')||'').toUpperCase();if(/^[A-Z2-9]{6}$/.test(f)){localStorage.setItem(FK,f);if(!new URLSearchParams(location.search).get('r'))history.replaceState(null,'',location.pathname)}wantF=localStorage.getItem(FK)||''}catch{}
+const other=l=>l.u.find(x=>x!==uid);
+const friendRows=()=>uid?[clean(uid,{...S,name:S.name||'You',av:myAv()}),...links.map(l=>{const o=other(l);return clean(o,{name:'No nickname yet',...fscore[o]})})].sort((a,b)=>b.best-a.best):[];
+let fT;const fsay=t=>{$('fsay').textContent=t;clearTimeout(fT);fT=setTimeout(()=>$('fsay').textContent='',9000)};
+async function loadFriends(){const who=uid;await Promise.all(links.map(async l=>{const o=other(l);try{const d=await F$.getDoc(F$.doc(db,'scores',o));if(d.exists())fscore[o]=d.data()}catch{}}));if(who===uid&&!busy)board()}
+const watchFriends=()=>{stopF?.();stopF=null;links=[];fscore={};drop='';if(uid)stopF=F$.onSnapshot(F$.query(F$.collection(db,'friends'),F$.where('u','array-contains',uid),F$.limit(MAXF)),s=>{links=s.docs.map(x=>({id:x.id,u:x.data().u}));loadFriends()},()=>{})};
+async function ensureCode(){if(!uid||S.code)return;const who=uid;for(let t=0;t<4;t++){const r=crypto.getRandomValues(new Uint32Array(6)),c=[...r].map(n=>ABC[n%ABC.length]).join('');
+  try{await F$.setDoc(F$.doc(db,'codes',c),{uid:who});if(who!==uid)return;S.code=c;touch();if(!busy)board();return}catch{}}}
+async function addFriend(raw){const c=raw.trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(c))return fsay('A friend code has 6 letters and numbers.');
+  if(c===S.code)return fsay('That’s your own code. Send it to a friend.');if(links.length>=MAXF)return fsay(`You can have up to ${MAXF} friends.`);
+  try{const d=await F$.getDoc(F$.doc(db,'codes',c));if(!d.exists())return fsay('Nobody has that code. Check it with your friend.');
+    const o=d.data().uid;if(links.some(l=>l.u.includes(o)))return fsay('You’re already friends.');const u=[uid,o].sort();
+    await F$.setDoc(F$.doc(db,'friends',u.join('_')),{u,code:c,at:F$.serverTimestamp()});$('fc').value='';
+    const n=await F$.getDoc(F$.doc(db,'scores',o));tune(true);fsay(`Added ${n.exists()?clean(o,n.data()).name:'your friend'}. You’re on each other’s boards now.`)}catch{fsay('That didn’t work. Check your connection and try again.')}}
 const left=()=>gift.at?gift.at+20*HOUR-Date.now():0;
 function board(){
   invites();
   const note={wait:'Loading the board…',off:'The leaderboard can’t be reached right now.',ok:'No scores yet. The top spot is free.'}[state],L=all||[];
-  document.querySelectorAll('.mini').forEach(e=>e.innerHTML=L.length?L.slice(0,5).map(rowOf).join(''):`<p class="none">${note}</p>`);
-  $('rows').innerHTML=L.length?L.map(rowOf).join(''):`<p class="none">${note}</p>`;
-  $('podium').innerHTML=[[1,'#d9dbe8','116px'],[0,'#ffc04d','146px'],[2,'#e0955a','98px']].map(([i,c,h])=>`<div>${L[i]?`<svg aria-hidden="true"><use href="#${i?'dodo':'host'}"/></svg>`:''}<section style="--m:${c};--t:${h}"><strong>${i+1}</strong><span>${L[i]?esc(L[i].name):'Free spot'}</span>${L[i]?fmt(L[i].best):''}</section></div>`).join('');
+  document.querySelectorAll('.mini').forEach(e=>e.innerHTML=L.length?L.slice(0,5).map((p,i)=>rowOf(p,i)).join(''):`<p class="none">${note}</p>`);
+  const V=ftab?friendRows():L;$('s-all').setAttribute('aria-pressed',!ftab);$('s-fr').setAttribute('aria-pressed',ftab);$('fbox').hidden=!ftab;$('fin').style.display=uid?'grid':'none';$('fcode').textContent=S.code||'······';
+  $('fintro').textContent=uid?'Only you can see this list. Friends you add see you on theirs too.':'Sign in to make a board with just your friends.';
+  $('rows').innerHTML=V.length?V.map((p,i)=>rowOf(p,i,ftab)).join(''):`<p class="none">${ftab?'Your friends will show up here.':note}</p>`;
+  $('podium').innerHTML=[[1,'#d9dbe8','116px'],[0,'#ffc04d','146px'],[2,'#e0955a','98px']].map(([i,c,h])=>`<div>${V[i]?avatar(V[i].av):''}<section style="--m:${c};--t:${h}"><strong>${i+1}</strong><span>${V[i]?esc(V[i].name):'Free spot'}</span>${V[i]?fmt(V[i].best):''}</section></div>`).join('');
   $('inbox').hidden=!!uid;$('me').hidden=!uid;$('acct').textContent=uid?'Your account':'Sign in or join';
-  const mail=auth?.currentUser?.email||'',ini=(S.name||mail||'?')[0].toUpperCase();$('card').hidden=!uid;$('who').className=uid?'in':'';$('who').disabled=busy;$('who').children[0].style.display=uid?'none':'';$('who').children[1].hidden=!uid;
-  $('who').children[1].textContent=$('ava').textContent=ini;$('cname').textContent=S.name||'No nickname yet';$('cmail').textContent=mail;
+  const mail=auth?.currentUser?.email||'';$('card').hidden=!uid;$('who').className=uid?'in':'';$('who').disabled=busy;$('who').children[0].style.display=uid?'none':'';$('who').children[1].hidden=!uid;
+  const face=uid?avatar(myAv()):'';if($('who').dataset.a!==face){$('who').dataset.a=face;$('who').children[1].innerHTML=$('ava').innerHTML=$('big').innerHTML=face;$('pics').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!uid&&b.dataset.p===myAv()))}$('cname').textContent=S.name||'No nickname yet';$('cmail').textContent=mail;
   $('mine').textContent=uid?`Chips: ${fmt(S.chips)}. Biggest win: ${fmt(S.best)}. Went broke ${S.broke}×.`:'Keep your chips on any phone, get daily chips and join the board.';
   const w=left(),live=gift.at&&Date.now()-gift.at<48*HOUR,done=live?gift.streak:0,cyc=w>0?(done-1)%7+1:done%7;
   $('days').innerHTML=DAILY.map((c,i)=>`<div class="${i<cyc?'got':i===cyc&&w<=0?'now':''}"><small>Day ${i+1}</small>${short(c)}</div>`).join('');
@@ -481,8 +526,20 @@ const push=async()=>{clearTimeout(timer);timer=0;if(!uid||busy||gone===S.t)retur
 const touch=()=>{S.t=Date.now();save();if(uid&&!timer)timer=setTimeout(push,15000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
 let posting=false,again=false;async function autopost(){if(!uid||!S.name)return;if(posting)return again=true;posting=true;
-  try{await F$.setDoc(F$.doc(db,'scores',uid),{name:S.name,best:S.best,broke:S.broke,added:S.added})}catch{tell('Your score didn’t save. Try again.')}posting=false;if(again){again=false;autopost()}}
+  try{await F$.setDoc(F$.doc(db,'scores',uid),{name:S.name,best:S.best,broke:S.broke,added:S.added,av:myAv()})}catch{tell('Your score didn’t save. Try again.')}posting=false;if(again){again=false;autopost()}}
 $('how3').onclick=()=>go('board');
+$('s-all').onclick=()=>{ftab=false;board()};$('s-fr').onclick=()=>{ftab=true;drop='';board();if(uid)loadFriends()};
+$('fadd').onsubmit=async e=>{e.preventDefault();$('fgo').disabled=true;await addFriend($('fc').value);$('fgo').disabled=false};
+$('fshare').onclick=async()=>{if(!S.code)return ensureCode();const url=location.origin+location.pathname+'?f='+S.code,text=`Add me on Lucky Dodo and let’s see who wins bigger. My code is ${S.code}.`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:'Lucky Dodo',text,url})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);fsay('Copied. Send it to a friend.')}catch{fsay(url)}};
+$('rows').onclick=async e=>{const id=e.target.closest('button')?.dataset.f;if(!id)return;if(drop!==id){drop=id;return board()}drop='';const l=links.find(l=>l.u.includes(id));try{await F$.deleteDoc(F$.doc(db,'friends',l.id));fsay('Removed. You’re off each other’s boards.')}catch{fsay('That didn’t work. Try again.')}};
+$('pick').innerHTML=PARTS.map(([l],i)=>`<div><button type="button" data-i="${i}" data-d="-1" aria-label="Previous ${l.toLowerCase()}">‹</button>${l}<button type="button" data-i="${i}" data-d="1" aria-label="Next ${l.toLowerCase()}">›</button></div>`).join('');
+let avT;const wear=a=>{S.av=a;touch();board();clearTimeout(avT);avT=setTimeout(()=>autopost(),1500)};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b||!uid||busy)return;const a=[...(isPic(myAv())?freeAv(uid):myAv())].map(Number),i=+b.dataset.i,n=PARTS[i][1];a[i]=(a[i]+ +b.dataset.d+n)%n;beep(600+a[i]*40,.05);wear(a.join(''))};
+$('pics').innerHTML=Array.from({length:PICS},(_,i)=>{const p='p'+String(i).padStart(2,'0');return`<button type="button" data-p="${p}" aria-label="Picture ${i+1}" aria-pressed="false"><img src="avatars/${p}.png" alt="" loading="lazy"></button>`}).join('');
+$('pics').onclick=e=>{const b=e.target.closest('button');if(!b||!uid||busy)return;beep(700,.05);wear(b.dataset.p)};
+$('luck').onclick=()=>{if(!uid||busy)return;beep(760,.06);wear(PARTS.map(([,n])=>Math.floor(Math.random()*n)).join(''))};
 $('claim').onclick=async()=>{if(!uid)return go('board');if(busy||left()>0)return;$('claim').disabled=true;const who=uid,ref=F$.doc(db,'daily',uid);
   const next=gift.at&&Date.now()-gift.at<48*HOUR?gift.streak+1:1;let got=0;
   for(const streak of next>1?[next,1]:[1])try{await F$.setDoc(ref,{at:F$.serverTimestamp(),streak});got=streak;break}catch{}
@@ -503,11 +560,11 @@ let sure=0;$('wipe').onclick=async()=>{const u=auth?.currentUser;if(!u||busy)ret
   if(Date.now()-Date.parse(u.metadata?.lastSignInTime)>4*6e4)return tell('To be safe, sign out, sign in again, then delete within a few minutes.');
   if(Date.now()-sure>8000){sure=Date.now();return tell('This erases your chips and score for good. Tap again to confirm.')}
   sure=0;tell('Deleting…');clearTimeout(timer);timer=0;gone=S.t;const id=u.uid;
-  try{await F$.deleteDoc(F$.doc(db,'scores',id));await F$.deleteDoc(F$.doc(db,'players',id));await F$.deleteUser(u);try{localStorage.removeItem(KEY+'-'+id)}catch{}tell('Your account is deleted.')}catch{tell('That didn’t finish. Sign in again and retry.')}};
+  try{for(const l of links)await F$.deleteDoc(F$.doc(db,'friends',l.id));if(S.code)await F$.deleteDoc(F$.doc(db,'codes',S.code));await F$.deleteDoc(F$.doc(db,'scores',id));await F$.deleteDoc(F$.doc(db,'players',id));await F$.deleteUser(u);try{localStorage.removeItem(KEY+'-'+id)}catch{}tell('Your account is deleted.')}catch{tell('That didn’t finish. Sign in again and retry.')}};
 const local=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 async function onUser(u){
   while(busy)await wait(200);if(auth.currentUser?.uid!==u?.uid)return;clearTimeout(timer);timer=0;
-  if(!u){if(uid){uid='';watchInvites();slot=KEY;gift={at:0,streak:0};const v=S.view;adopt(local(KEY));S.view=v;ui()}return board()}
+  if(!u){if(uid){uid='';watchInvites();watchFriends();slot=KEY;gift={at:0,streak:0};const v=S.view;adopt(local(KEY));S.view=v;ui()}return board()}
   let c,g;try{[c,g]=await Promise.all(['players','daily'].map(k=>F$.getDoc(F$.doc(db,k,u.uid))))}catch{tell('Couldn’t load your account. Refresh to try again.');return}
   while(busy)await wait(200);if(auth.currentUser?.uid!==u.uid)return;
   let gave=false;if(!c.exists()&&from&&from!==u.uid)try{await F$.setDoc(F$.doc(db,'invites',u.uid),{by:from,at:F$.serverTimestamp(),ready:false,paid:false});gave=true}catch{}
@@ -516,7 +573,8 @@ async function onUser(u){
   const fresh=!o&&!mine,best=fresh?{...S}:o&&mine?((mine.t||0)>(o.t||0)?mine:o):o||mine;
   const d=g.exists()?g.data():null;gift={at:d?.at?.toMillis?.()||0,streak:d?.streak||0};
   if(fresh)try{localStorage.removeItem(KEY)}catch{}
-  uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;if(gave){S.chips+=JOIN;S.invited=1;S.plays=0}watchInvites();gone=fresh?0:best.t;ui();if(fresh||gave){touch();push()}
+  uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;if(gave){S.chips+=JOIN;S.invited=1;S.plays=0}watchInvites();watchFriends();gone=fresh?0:best.t;ui();if(fresh||gave){touch();push()}
+  ensureCode();if(wantF){const f=wantF;wantF='';try{localStorage.removeItem(FK)}catch{}if(!fresh){go('board')}ftab=true;board();setTimeout(()=>addFriend(f),700)}
   if(fresh)$('acct').scrollIntoView();tell(S.name?`Welcome back, ${S.name}.`:`Your account is ready.${gave?` You got ${fmt(JOIN)} extra chips from your friend.`:''} Pick a nickname to join the leaderboard.`);
 }
 // invites: the link carries the inviter's id. A new player gets chips for joining; the inviter is paid once the friend has played
@@ -528,7 +586,7 @@ function invites(){const paid=inv.filter(i=>i.paid).length,wait=inv.length-paid,
   $('ask1').textContent=uid?'Share my link':guest?'Join now':'Sign in to invite';
   $('isay').dataset.n=uid&&inv.length?`${paid} ${paid===1?'friend':'friends'} paid out${wait?`, ${wait} still to play`:''}.`:'';if(!$('isay').dataset.hold)$('isay').textContent=$('isay').dataset.n}
 const isay=t=>{const e=$('isay');e.textContent=t;e.dataset.hold=1;setTimeout(()=>{delete e.dataset.hold;invites()},6000)};
-$('ask1').onclick=async()=>{if(!uid)return $('who').click();const url=location.origin+location.pathname+'?r='+uid,text=`Beat me at Lucky Dodo! Join with my link and get ${fmt(JOIN)} extra play chips.`;
+$('ask1').onclick=async()=>{if(!uid)return $('who').click();const url=location.origin+location.pathname+'?r='+uid+(S.code?'&f='+S.code:''),text=`Beat me at Lucky Dodo! Join with my link and get ${fmt(JOIN)} extra play chips.`;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:'Lucky Dodo',text,url})}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);isay('Link copied. Send it to your friends.')}catch{isay(url)}};
 const ready=async()=>{const who=uid;S.invited=2;try{await F$.updateDoc(F$.doc(db,'invites',who),{ready:true});touch()}catch{if(who===uid)S.invited=1}};
