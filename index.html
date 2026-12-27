@@ -40,6 +40,7 @@ input,textarea{width:100%;min-height:46px;border:2px solid var(--up);border-radi
 <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400" stroke="currentColor" stroke-width="1.600"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></symbol>
 <symbol id="i-fly" viewBox="0 0 24 24"><path d="M2 20c9 0 14-5 17-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 7l8-4 1 9z" fill="currentColor"/></symbol>
 <symbol id="i-hilo" viewBox="0 0 24 24"><path d="M7 2l6 8H9v7H5v-7H1zM17 22l-6-8h4V7h4v7h4z" fill="currentColor"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M5 2h14v20H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="currentColor"/><path d="M8 7h8M8 11h8M8 15h5" stroke="#1d0c23" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-board" viewBox="0 0 24 24"><path d="M6 3h12v2h4c0 5-2 7-5 7.500A6 6 0 0 1 13.500 15v3H17v3H7v-3h3.500v-3A6 6 0 0 1 7 12.500C4 12 2 10 2 5h4z" fill="currentColor"/></symbol>
 </defs></svg>
 <style>
@@ -53,7 +54,7 @@ header svg{flex:none}#home{background:none;display:flex;align-items:center;gap:8
 @media(max-width:399px){.word{display:none}}#who{width:46px;flex:none;padding:0;display:grid;place-items:center}#who.in{background:var(--gold);color:#3a1204;border-radius:50%}#who b{font-size:20px;font-weight:800}
 #snd{flex:none;width:46px;padding:0;display:grid;place-items:center}#snd[aria-pressed=false] .w{display:none}
 nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#1d0c23;border-top:1px solid #ffffff1c;display:flex;padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
-nav button{flex:1 1 auto;letter-spacing:-.01em;background:none;color:var(--soft);font-size:13px;min-height:52px;padding:0;display:grid;justify-items:center;align-content:center;gap:2px}
+@media(max-width:899px){nav button{letter-spacing:-.03em!important}}nav button{flex:1 1 auto;letter-spacing:-.01em;background:none;color:var(--soft);font-size:13px;min-height:52px;padding:0;display:grid;justify-items:center;align-content:center;gap:2px}
 nav svg{width:23px;height:23px}nav button[aria-current=page]{color:var(--gold);background:var(--up)}
 nav button:disabled,#home:disabled{opacity:1}
 main{max-width:1180px;margin:auto;padding:14px 16px 96px}
@@ -89,6 +90,8 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 .days .got{background:#17573f}.days .now{background:var(--gold);color:#3a1204}.days .now small{color:#3a1204}
 @media(min-width:700px){#daily{grid-template-columns:minmax(0,1fr) 210px;gap:20px}}
 </style><section class="box" id="daily"><div><h2>Daily chips</h2><p id="dsay" style="color:var(--soft)">Come back each day and the gift gets bigger.</p><div class="days" id="days"></div></div><button class="go" id="claim">Sign in to claim</button></section>
+<style>#invite{display:grid;gap:12px;margin-top:14px;align-items:center;background:linear-gradient(110deg,#6a1f7a,#c2255f)}#invite p{color:#ffe3ef}#isay{font-weight:600}#ask1{background:var(--gold);color:#3a1204;font-weight:800;min-height:54px}@media(min-width:700px){#invite{grid-template-columns:minmax(0,1fr) 210px;gap:20px}}</style>
+<section class="box" id="invite"><div><h2 id="ihead">Invite a friend</h2><p id="itext"></p><p id="isay" role="status"></p></div><button id="ask1">Share my link</button></section>
 <div class="head"><h2>Games</h2><button id="how1">How to play</button></div>
 <div class="tiles">
 <button class="tile" id="p-slots"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h200v250H0z" fill="#e23a2e"/><g fill="#ff7a4a"><path d="M100 105L-30 20v60zM100 105L20-30h50zM100 105l30-135h50zM100 105L230 20v60zM100 105l130 60v60zM100 105L-30 165v60z"/></g><circle cx="100" cy="105" r="70" fill="url(#gGold)"/><circle cx="100" cy="105" r="60" fill="#7a0f2c"/><use href="#dodo" x="46" y="50" width="108" height="108"/><use href="#letchi" x="-8" y="112" width="76" height="76"/><use href="#pine" x="132" y="104" width="78" height="78"/><use href="#gem" x="138" y="10" width="52" height="52"/><use href="#coco" x="8" y="14" width="50" height="50"/></svg><div><b>Slots</b><span>Up to ×150</span></div></button>
@@ -217,15 +220,16 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 <p id="say2" role="status"></p><p style="font-size:14px;color:var(--soft)">By joining you accept the <a href="privacy.html" style="color:var(--gold)">privacy page</a>. For adults, 18 and over.</p></section></div></div>
 <style>
 .help{display:grid;gap:14px;margin-top:16px}.rules{display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px}.rules h2{display:flex;align-items:center;gap:10px}.rules h2 svg{width:28px;height:28px;color:var(--gold);flex:none}
-.rules ul{margin:0;padding-left:20px;display:grid;gap:7px}.rules li::marker{color:var(--gold)}.rules button{margin-top:auto}.rules b{color:var(--gold)}.key{background:linear-gradient(140deg,#6a1f7a,#a3265f)}.key li::marker,.key b,.key h2 svg{color:#ffd98f}
+.sub{margin:12px 0 0}@media(min-width:700px){.sub{grid-column:1/-1}}.rules ul{margin:0;padding-left:20px;display:grid;gap:7px}.rules li::marker{color:var(--gold)}.rules button{margin-top:auto}.rules b{color:var(--gold)}.key{background:linear-gradient(140deg,#6a1f7a,#a3265f)}.key li::marker,.key b,.key h2 svg{color:#ffd98f}
 @media(min-width:700px){.help{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<div id="help"><h1 style="font-size:36px">How to play</h1><p style="color:var(--soft)">Everything is played with free chips. They have no cash value.</p>
+<div id="help"><h1 style="font-size:36px">Rules</h1><p style="color:var(--soft)">Everything is played with free chips. They have no cash value.</p>
 <div class="help"><section class="box rules key"><h2><svg aria-hidden="true"><use href="#chip"/></svg>Your chips</h2><ul><li>You start with <b>1,000</b> chips.</li><li>Run out and you get 1,000 more for free.</li><li>Tap a chip, or tap the bet number and type any amount from 10.</li><li><b>½</b> halves your bet, <b>2×</b> doubles it, and All in bets everything.</li></ul></section>
 <section class="box rules key"><h2><svg aria-hidden="true"><use href="#host"/></svg>Your account</h2><ul><li>Open <b>Ranks</b> to join. Use Google, or an email and a password.</li><li>Your chips then follow you to any phone or computer.</li><li>No account? You can still play every game as a guest, but only on that device.</li><li>You can delete your account in Ranks at any time.</li></ul><button id="how3">Sign in or join</button></section>
 <section class="box rules key"><h2><svg aria-hidden="true"><use href="#gem"/></svg>Daily chips</h2><ul><li>Players with an account can claim free chips in the lobby every day.</li><li>The gift grows from <b>500</b> on day 1 to <b>5,000</b> on day 7, then starts again.</li><li>You can claim again after 20 hours. Wait more than 48 and your streak goes back to day 1.</li></ul></section>
 <section class="box rules key"><h2><svg aria-hidden="true"><use href="#i-board"/></svg>Leaderboard</h2><ul><li>Players are ranked by their <b>biggest win</b> in a single play.</li><li>Sign in and pick a nickname to join. Your records go up by themselves.</li><li>Everyone can see your nickname, so don’t use your full name.</li></ul></section><!--/ACCOUNT-->
-<section class="box rules" id="r-slots"><h2><svg aria-hidden="true"><use href="#i-slots"/></svg>Slots</h2><ul><li>Match three pictures on the <b>middle line</b>.</li><li>Three dodos pay the most, <b>×150</b>. Then gems ×40, coconuts ×20, pineapples ×10 and letchis ×6.</li><li>Exactly two letchis gives your bet back.</li></ul><button data-g="slots">Play Slots</button></section><section class="box rules" id="r-jack"><h2><svg aria-hidden="true"><use href="#i-jack"/></svg>Blackjack</h2><ul><li>Get closer to <b>21</b> than the dealer without going over.</li><li>Hit takes a card. Stand keeps your hand.</li><li>Double doubles your bet for one last card.</li><li>Split turns two cards of the same value into two hands, with a second equal bet. Once per round.</li><li>An ace with a 10, jack, queen or king in your first two cards pays <b>3 to 2</b>. The dealer stops at 17.</li></ul><button data-g="jack">Play Blackjack</button></section><section class="box rules" id="r-wheel"><h2><svg aria-hidden="true"><use href="#i-wheel"/></svg>Roulette</h2><ul><li>Pick a chip size, tap the board to place chips, then spin.</li><li>A single number pays back <b>×36</b>. A dozen pays back ×3.</li><li>Red, black, odd, even, 1–18 and 19–36 pay back ×2.</li><li>On zero, only a bet on 0 wins.</li></ul><button data-g="wheel">Play Roulette</button></section><section class="box rules" id="r-fly"><h2><svg aria-hidden="true"><use href="#i-fly"/></svg>Dodo flight</h2><ul><li>The multiplier climbs while the dodo flies.</li><li>Tap <b>Cash out</b> before he falls to win your bet times the number shown.</li><li>If he falls first, you lose the bet.</li></ul><button data-g="fly">Play Dodo flight</button></section><section class="box rules" id="r-hilo"><h2><svg aria-hidden="true"><use href="#i-hilo"/></svg>Hi-Lo</h2><ul><li>Guess if the next card is higher or lower. King is highest, ace is lowest.</li><li>Each right guess grows your multiplier. Cash out any time after the first one.</li><li><b>One wrong guess</b> and you lose the bet.</li><li>Skip card swaps the card for free.</li></ul><button data-g="hilo">Play Hi-Lo</button></section></div></div>
+<section class="box rules key"><h2><svg aria-hidden="true"><use href="#chip"/></svg>Invite friends</h2><ul><li>Sign in, then tap <b>Share my link</b> in the lobby.</li><li>A friend who makes a new account with your link gets <b>1,000</b> extra chips.</li><li>You get <b>2,000</b> when they’ve played 5 rounds, for up to 20 friends.</li></ul></section>
+<h2 class="sub">Rules for each game</h2><section class="box rules" id="r-slots"><h2><svg aria-hidden="true"><use href="#i-slots"/></svg>Slots</h2><ul><li>Match three pictures on the <b>middle line</b>.</li><li>Three dodos pay the most, <b>×150</b>. Then gems ×40, coconuts ×20, pineapples ×10 and letchis ×6.</li><li>Exactly two letchis gives your bet back.</li></ul><button data-g="slots">Play Slots</button></section><section class="box rules" id="r-jack"><h2><svg aria-hidden="true"><use href="#i-jack"/></svg>Blackjack</h2><ul><li>Get closer to <b>21</b> than the dealer without going over.</li><li>Hit takes a card. Stand keeps your hand.</li><li>Double doubles your bet for one last card.</li><li>Split turns two cards of the same value into two hands, with a second equal bet. Once per round.</li><li>An ace with a 10, jack, queen or king in your first two cards pays <b>3 to 2</b>. The dealer stops at 17.</li></ul><button data-g="jack">Play Blackjack</button></section><section class="box rules" id="r-wheel"><h2><svg aria-hidden="true"><use href="#i-wheel"/></svg>Roulette</h2><ul><li>Pick a chip size, tap the board to place chips, then spin.</li><li>A single number pays back <b>×36</b>. A dozen pays back ×3.</li><li>Red, black, odd, even, 1–18 and 19–36 pay back ×2.</li><li>On zero, only a bet on 0 wins.</li></ul><button data-g="wheel">Play Roulette</button></section><section class="box rules" id="r-fly"><h2><svg aria-hidden="true"><use href="#i-fly"/></svg>Dodo flight</h2><ul><li>The multiplier climbs while the dodo flies.</li><li>Tap <b>Cash out</b> before he falls to win your bet times the number shown.</li><li>If he falls first, you lose the bet.</li></ul><button data-g="fly">Play Dodo flight</button></section><section class="box rules" id="r-hilo"><h2><svg aria-hidden="true"><use href="#i-hilo"/></svg>Hi-Lo</h2><ul><li>Guess if the next card is higher or lower. King is highest, ace is lowest.</li><li>Each right guess grows your multiplier. Cash out any time after the first one.</li><li><b>One wrong guess</b> and you lose the bet.</li><li>Skip card swaps the card for free.</li></ul><button data-g="hilo">Play Hi-Lo</button></section></div></div>
 <footer style="margin-top:28px;font-size:14px;color:var(--soft);text-align:center">Play chips only, with no cash value. For adults, 18 and over. <a href="privacy.html" style="color:var(--gold)">Privacy</a> <button id="ask" type="button" hidden style="background:none;color:var(--gold);font-size:14px;font-weight:400;text-decoration:underline;padding:0 8px">Visit counting</button></footer>
 <div id="count" role="region" aria-label="Visit counting" hidden style="position:fixed;z-index:30;left:12px;right:12px;bottom:78px;max-width:460px;margin:auto;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 10px 40px #000a;display:grid;gap:10px"><p>Can we count your visit with Google Analytics? It uses cookies. The game works the same if you say no. <a href="privacy.html" style="color:var(--gold)">Privacy</a></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button id="cno" type="button">No thanks</button><button id="cyes" type="button">Yes, count me</button></div></div>
 </main>
@@ -233,14 +237,14 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='lucky-dodo-1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let S={chips:1000,bet:50,best:0,pend:0,snd:true,game:'slots',board:[],view:'lobby',log:[],broke:0,added:0,used:[],name:'',pid:'',t:0},busy=false;
+let S={chips:1000,bet:50,best:0,pend:0,snd:true,game:'slots',board:[],view:'lobby',log:[],broke:0,added:0,used:[],name:'',pid:'',t:0,plays:0,invited:0},busy=false;
 const DEF=JSON.stringify(S);let slot=KEY;const save=()=>{try{localStorage.setItem(slot,JSON.stringify(S))}catch{}};
 // sound
 let ac;const beep=(f,d=.08,v=.05,type='triangle',at=0)=>{if(!S.snd)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
 const tune=win=>(win?[523,659,784,1047]:[300,220]).forEach((f,i)=>beep(f,.18,.06,'triangle',i*.09));
 // navigation
 const GAMES={slots:'Slots',jack:'Blackjack',wheel:'Roulette',fly:'Dodo flight',hilo:'Hi-Lo'};
-const TABS=[['lobby','Lobby'],['slots','Slots'],['jack','Blackjack'],['wheel','Wheel'],['fly','Flight'],['hilo','Hi-Lo'],['board','Ranks']];
+const TABS=[['lobby','Lobby'],['slots','Slots'],['jack','Blackjack'],['wheel','Wheel'],['fly','Flight'],['hilo','Hi-Lo'],['board','Ranks'],['help','Rules']];
 $('nav').innerHTML=TABS.map(([k,l])=>`<button id="t-${k}"><svg aria-hidden="true"><use href="#i-${k}"/></svg>${l}</button>`).join('');
 // shared chips and betting
 const BETS=[[10,'#2f7fd6'],[50,'#e23a2e'],[100,'#1f9a5a'],[500,'#7a35c9'],['All in','#1c0b22']];
@@ -273,7 +277,7 @@ let popT;function pop(net,x){clearTimeout(popT);
   $('pop').innerHTML=(calm?'':Array.from({length:16},(_,i)=>`<i style="--x:${(Math.random()-.5)*560}px;--y:${-60-Math.random()*200+(i%4)*110}px;animation-delay:${i*25}ms"><svg><use href="#chip"/></svg></i>`).join(''))+`<div><b>+${fmt(net)}</b><span>×${x.toFixed(2)}</span></div>`;
   popT=setTimeout(()=>$('pop').innerHTML='',1900)}
 const settle=ret=>{const bet=S.pend,net=ret-bet;S.chips+=ret;S.pend=0;S.log=[[S.game,bet,ret],...S.log].slice(0,8);
-  const rec=net>S.best;if(rec)S.best=net;busy=false;tune(net>0);if(net>0)pop(net,ret/bet);if(S.chips<10)S.broke++;ui();touch();if(rec)autopost()};
+  const rec=net>S.best;if(rec)S.best=net;busy=false;S.plays++;tune(net>0);if(net>0)pop(net,ret/bet);if(S.chips<10)S.broke++;ui();touch();if(rec)autopost();if(S.invited===1&&S.plays>=PLAYS)ready()};
 // roulette (single zero); S.board is the list of placed chips, newest last
 const ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
@@ -456,6 +460,7 @@ const clean=(id,d)=>({id,name:String(d?.name??'').slice(0,16)||'Someone',best:Ma
 const rowOf=(p,i)=>`<div class="row ${p.id===uid?'me':''}"><b>${i+1}</b><span>${esc(p.name)}<small>${p.broke?`Went broke ${fmt(p.broke)}×`:'Never went broke'}${p.added?` · added ${fmt(p.added)} chips`:''}</small></span><b class="up">${fmt(p.best)}</b></div>`;
 const left=()=>gift.at?gift.at+20*HOUR-Date.now():0;
 function board(){
+  invites();
   const note={wait:'Loading the board…',off:'The leaderboard can’t be reached right now.',ok:'No scores yet. The top spot is free.'}[state],L=all||[];
   document.querySelectorAll('.mini').forEach(e=>e.innerHTML=L.length?L.slice(0,5).map(rowOf).join(''):`<p class="none">${note}</p>`);
   $('rows').innerHTML=L.length?L.map(rowOf).join(''):`<p class="none">${note}</p>`;
@@ -502,16 +507,35 @@ let sure=0;$('wipe').onclick=async()=>{const u=auth?.currentUser;if(!u||busy)ret
 const local=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 async function onUser(u){
   while(busy)await wait(200);if(auth.currentUser?.uid!==u?.uid)return;clearTimeout(timer);timer=0;
-  if(!u){if(uid){uid='';slot=KEY;gift={at:0,streak:0};const v=S.view;adopt(local(KEY));S.view=v;ui()}return board()}
+  if(!u){if(uid){uid='';watchInvites();slot=KEY;gift={at:0,streak:0};const v=S.view;adopt(local(KEY));S.view=v;ui()}return board()}
   let c,g;try{[c,g]=await Promise.all(['players','daily'].map(k=>F$.getDoc(F$.doc(db,k,u.uid))))}catch{tell('Couldn’t load your account. Refresh to try again.');return}
   while(busy)await wait(200);if(auth.currentUser?.uid!==u.uid)return;
+  let gave=false;if(!c.exists()&&from&&from!==u.uid)try{await F$.setDoc(F$.doc(db,'invites',u.uid),{by:from,at:F$.serverTimestamp(),ready:false,paid:false});gave=true}catch{}
+  from='';try{localStorage.removeItem(RK)}catch{}
   const mine=local(KEY+'-'+u.uid);let o=null;try{o=c.exists()?JSON.parse(c.data().state):null}catch{}
   const fresh=!o&&!mine,best=fresh?{...S}:o&&mine?((mine.t||0)>(o.t||0)?mine:o):o||mine;
   const d=g.exists()?g.data():null;gift={at:d?.at?.toMillis?.()||0,streak:d?.streak||0};
   if(fresh)try{localStorage.removeItem(KEY)}catch{}
-  uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;gone=fresh?0:best.t;ui();if(fresh){touch();push()}
-  if(fresh)$('acct').scrollIntoView();tell(S.name?`Welcome back, ${S.name}.`:'Your account is ready. Pick a nickname to join the leaderboard.');
+  uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;if(gave){S.chips+=JOIN;S.invited=1;S.plays=0}watchInvites();gone=fresh?0:best.t;ui();if(fresh||gave){touch();push()}
+  if(fresh)$('acct').scrollIntoView();tell(S.name?`Welcome back, ${S.name}.`:`Your account is ready.${gave?` You got ${fmt(JOIN)} extra chips from your friend.`:''} Pick a nickname to join the leaderboard.`);
 }
+// invites: the link carries the inviter's id. A new player gets chips for joining; the inviter is paid once the friend has played
+const RK='lucky-dodo-ref',PLAYS=5,JOIN=1000,REWARD=2000,MAXINV=20;let inv=[],stopInv=null,paying=false,from='';
+try{const q=new URLSearchParams(location.search).get('r');if(/^[A-Za-z0-9]{10,64}$/.test(q||'')){localStorage.setItem(RK,q);history.replaceState(null,'',location.pathname)}from=localStorage.getItem(RK)||''}catch{}
+function invites(){const paid=inv.filter(i=>i.paid).length,wait=inv.length-paid,guest=!uid&&from;
+  $('ihead').textContent=guest?'A friend invited you':'Invite a friend';
+  $('itext').textContent=guest?`Make an account and get ${fmt(JOIN)} extra chips.`:`They get ${fmt(JOIN)} extra chips for joining. You get ${fmt(REWARD)} once they’ve played ${PLAYS} rounds.`;
+  $('ask1').textContent=uid?'Share my link':guest?'Join now':'Sign in to invite';
+  $('isay').dataset.n=uid&&inv.length?`${paid} ${paid===1?'friend':'friends'} paid out${wait?`, ${wait} still to play`:''}.`:'';if(!$('isay').dataset.hold)$('isay').textContent=$('isay').dataset.n}
+const isay=t=>{const e=$('isay');e.textContent=t;e.dataset.hold=1;setTimeout(()=>{delete e.dataset.hold;invites()},6000)};
+$('ask1').onclick=async()=>{if(!uid)return $('who').click();const url=location.origin+location.pathname+'?r='+uid,text=`Beat me at Lucky Dodo! Join with my link and get ${fmt(JOIN)} extra play chips.`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:'Lucky Dodo',text,url})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);isay('Link copied. Send it to your friends.')}catch{isay(url)}};
+const ready=async()=>{const who=uid;S.invited=2;try{await F$.updateDoc(F$.doc(db,'invites',who),{ready:true});touch()}catch{if(who===uid)S.invited=1}};
+async function payout(){if(paying||!uid)return;paying=true;const who=uid;let left=MAXINV-inv.filter(i=>i.paid).length,n=0;
+  for(const i of inv.filter(i=>i.ready&&!i.paid)){if(left--<=0)break;try{await F$.updateDoc(F$.doc(db,'invites',i.id),{paid:true});i.paid=true;n++}catch{}}
+  if(n){while(busy)await wait(200);if(who===uid){S.chips+=n*REWARD;tune(true);touch();push();ui();isay(`${n===1?'A friend':n+' friends'} played. You got ${fmt(n*REWARD)} chips!`)}}paying=false}
+const watchInvites=()=>{stopInv?.();inv=[];stopInv=null;if(uid)stopInv=F$.onSnapshot(F$.query(F$.collection(db,'invites'),F$.where('by','==',uid),F$.limit(60)),s=>{inv=s.docs.map(x=>({id:x.id,ready:!!x.data().ready,paid:!!x.data().paid}));invites();payout()},()=>{});invites()};
 // visit counting starts only after a yes; the choice stays in this browser
 const CK='lucky-dodo-count';let stats=null,appRef=null;
 const counting=async on=>{try{localStorage.setItem(CK,on?'yes':'no')}catch{}$('count').hidden=true;
@@ -559,7 +583,7 @@ $('half').onclick=()=>{S.bet=Math.max(10,Math.floor(S.bet/2));beep(500,.04);ui()
 $('twice').onclick=()=>{S.bet=Math.min(S.chips,S.bet*2);beep(800,.04);ui()};
 const HELLO={slots:'Pick a bet and spin.',jack:'Get closer to 21 than the dealer.',wheel:'Pick a chip size, then tap the board.',fly:'Cash out before the dodo falls.',hilo:'Will the next card be higher or lower?'};
 for(const g in PLAY)$('t-'+g).onclick=$('p-'+g).onclick=()=>go('game',g);
-$('how1').onclick=()=>go('help');$('how2').onclick=()=>{go('help');$('r-'+S.game).scrollIntoView()};$('help').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(g)go('game',g)};
+$('how1').onclick=$('t-help').onclick=()=>go('help');$('how2').onclick=()=>{go('help');$('r-'+S.game).scrollIntoView()};$('help').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(g)go('game',g)};
 $('h-fly').onclick=()=>go('game','fly');$('t-lobby').onclick=()=>go('lobby');$('home').onclick=()=>{go('lobby');knock()};$('t-board').onclick=$('tb').onclick=()=>go('board');
 $('snd').onclick=()=>{S.snd=!S.snd;$('snd').setAttribute('aria-pressed',S.snd);save()};
 const ro=new ResizeObserver(()=>{if(!busy&&S.game==='fly'&&S.view==='game')rest()});ro.observe($('stage'));

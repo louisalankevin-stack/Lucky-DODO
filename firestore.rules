@@ -28,6 +28,30 @@ service cloud.firestore {
       allow delete: if mine(uid);
     }
 
+    // Invites: a brand-new player names who invited them, once. They mark it ready
+    // after playing; only the inviter can mark it paid, and only once.
+    match /invites/{uid} {
+      allow read: if mine(uid) || (request.auth != null && resource.data.by == request.auth.uid);
+      allow create: if mine(uid)
+        && request.resource.data.keys().hasOnly(['by', 'at', 'ready', 'paid'])
+        && request.resource.data.by is string
+        && request.resource.data.by != uid
+        && request.resource.data.at == request.time
+        && request.resource.data.ready == false
+        && request.resource.data.paid == false
+        && !exists(/databases/$(database)/documents/players/$(uid))
+        && exists(/databases/$(database)/documents/players/$(request.resource.data.by));
+      allow update: if (mine(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ready'])
+          && request.resource.data.ready == true)
+        || (request.auth != null
+          && resource.data.by == request.auth.uid
+          && resource.data.ready == true
+          && resource.data.paid == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid'])
+          && request.resource.data.paid == true);
+    }
+
     // Daily chips: one claim per 20 hours, timed by the server's clock.
     match /daily/{uid} {
       allow read: if mine(uid);
