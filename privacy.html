@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Privacy at Lucky Dodo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}body{margin:0;background:#170a1c;color:#fff3e6;font:17px/1.6 Outfit,system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:24px 18px 60px}h1{font-size:34px;line-height:1.1;margin:18px 0 8px}h2{font-size:21px;margin:30px 0 6px;color:#ffc04d}p{margin:0 0 12px}a{color:#3fe3a4}li{margin-bottom:8px}ul{padding-left:20px;margin:0}
+</style></head><body><main>
+<a href="./">Back to the game</a>
+<h1>Privacy at Lucky Dodo</h1>
+<p>Last updated 27 December 2026.</p>
+<p>Lucky Dodo is a free game with play chips, run by one person in Mauritius. You can play as a guest without giving us anything. If you make an account, this is what we keep and why.</p>
+<h2>What we keep</h2>
+<ul>
+<li><b>Your email address</b>, so you can sign in and reset your password. If you use Google, we also receive your Google name and photo link. We don’t show them to anyone.</li>
+<li><b>Your password</b>, if you use one. Google’s Firebase service stores it in scrambled form. We can’t read it.</li>
+<li><b>Your game progress</b>: chips, bets, recent plays, records and daily streak.</li>
+<li><b>Your nickname and scores</b>, if you join the leaderboard. Everyone can see these, so don’t use your full name.</li>
+</ul>
+<p style="margin-top:12px">We don’t sell your data, and we don’t send marketing emails. The game has no ads today. If that changes, we’ll update this page first.</p>
+<h2>On your device</h2>
+<p>The game saves your progress and your sign-in in your browser. If you clear your browser data, guest progress is lost.</p>
+<h2>Who helps us run it</h2>
+<p>Google Firebase handles accounts and saved games. GitHub hosts the website. Google Fonts supplies the lettering. These companies receive technical details such as your IP address when you visit, and they may store data outside Mauritius. Their own privacy policies apply too.</p>
+<h2>How long we keep it</h2>
+<p>We keep your account until you delete it. To do that, sign in, open Ranks and tap “Delete my account”. This removes your sign-in, email, progress and leaderboard score. A record of your last daily claim stays under a random code, without your email. Write to us if you want that removed as well. Our providers may keep backups for a limited time.</p>
+<h2>Your rights</h2>
+<p>You can ask to see your data, correct it, or have it deleted. You can also complain to the Data Protection Office in Mauritius, or to the authority in your own country.</p>
+<h2>Age</h2>
+<p>Lucky Dodo is meant for adults, 18 and over. If you think a child has made an account, tell us and we’ll delete it.</p>
+<h2>Contact</h2>
+<p id="contact">Contact address coming soon.</p>
+</main><script type="module">
+try{const c=(await import('./config.js')).default?.contact;if(c){const a=document.createElement('a');a.href='mailto:'+c;a.textContent=c;document.getElementById('contact').replaceChildren('Write to ',a)}}catch{}
+</script></body></html>
