@@ -9,5 +9,5 @@ export default {
   measurementId: "G-XD328FJ8G5",
 
   // An email address players can write to. It is shown on the privacy page.
-  contact: ""
+  contact: "luckydodo.help@gmail.com"
 };
