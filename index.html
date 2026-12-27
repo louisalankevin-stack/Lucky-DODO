@@ -245,7 +245,7 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 .pl{background:var(--panel);border-radius:14px;padding:12px;margin-bottom:8px;display:grid;gap:10px;align-items:center}.pl .who{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center}.pl .av{width:46px;height:46px}.pl .nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl small{display:block;color:var(--soft);font-size:13px;font-weight:400}.pl .ch{text-align:right;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}.pl form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.pl form button{padding-inline:16px}.pl .rm{grid-column:1/-1;color:#ff9c8a;font-size:15px}.pl .give{background:var(--mint);color:#04321f;font-weight:800}
 @media(min-width:900px){.pl{grid-template-columns:minmax(0,1fr) 380px}}</style>
 <div id="admin2" hidden><h1 style="font-size:36px">Players</h1><p style="color:var(--soft)">Only the Lucky Dodo account can open this page.</p><div class="sum" id="asum"></div><div class="tools"><input id="aq" placeholder="Search by nickname" autocomplete="off"><button id="aload" type="button">Refresh</button></div><p id="asay" role="status" style="color:var(--mint);font-weight:600;min-height:24px"></p><div id="alist"></div></div>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" hidden></div><button id="newer" hidden style="position:fixed;z-index:39;top:74px;left:12px;right:12px;max-width:440px;margin:auto;background:var(--gold);color:#3a1204;font-weight:800;min-height:52px;box-shadow:0 10px 40px #000a">New version ready. Tap to update</button>
 <footer style="margin-top:28px;font-size:14px;color:var(--soft);text-align:center">Play chips only, with no cash value. For adults, 18 and over. <a href="privacy.html" style="color:var(--gold)">Privacy</a> <button id="ask" type="button" hidden style="background:none;color:var(--gold);font-size:14px;font-weight:400;text-decoration:underline;padding:0 8px">Visit counting</button></footer>
 <div id="count" role="region" aria-label="Visit counting" hidden style="position:fixed;z-index:30;left:12px;right:12px;bottom:78px;max-width:460px;margin:auto;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 10px 40px #000a;display:grid;gap:10px"><p>Can we count your visit with Google Analytics? It uses cookies. The game works the same if you say no. <a href="privacy.html" style="color:var(--gold)">Privacy</a></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button id="cno" type="button">No thanks</button><button id="cyes" type="button">Yes, count me</button></div></div>
 </main>
@@ -495,6 +495,7 @@ const myAv=()=>okAv(S.av)?S.av:freeAv(uid);
 const clean=(id,d)=>({id,name:String(d?.name??'').slice(0,16)||'Someone',best:Math.max(0,+d?.best||0),broke:Math.max(0,+d?.broke||0),added:Math.max(0,+d?.added||0),av:okAv(d?.av)?d.av:freeAv(id)});
 const rowOf=(p,i,edit)=>`<div class="row ${p.id===uid?'me':''}"><b>${i+1}</b>${avatar(p.av)}<span>${esc(p.name)}<small>${p.broke?`Went broke ${fmt(p.broke)}×`:'Never went broke'}${p.added?` · added ${fmt(p.added)} chips`:''}</small></span>${edit&&p.id!==uid?`<div><b class="up">${fmt(p.best)}</b><button data-f="${esc(p.id)}">${drop===p.id?'Sure?':'Remove'}</button></div>`:`<b class="up">${fmt(p.best)}</b>`}</div>`;
 // owner tools: chips are sent as grants, which the player's own game picks up, so nothing is overwritten mid-play
+let offBoard=false,stopMe=null;const watchMe=()=>{stopMe?.();stopMe=null;offBoard=false;if(uid)stopMe=F$.onSnapshot(F$.doc(db,'scores',uid),d=>{if(!d.metadata?.fromCache){offBoard=!d.exists();if(offBoard&&S.name&&S.best){S.best=0;touch();if(!busy)board()}}},()=>{})};
 let ADMIN='',stopG=null,taking=false,ppl=[],waits={},resets={},askR='';
 const isAdmin=()=>{const u=auth?.currentUser;return!!(uid&&ADMIN&&u?.email===ADMIN&&u.emailVerified)};
 let toT;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toT);toT=setTimeout(()=>$('toast').hidden=true,6000)};
@@ -552,7 +553,7 @@ const tell=t=>$('say2').textContent=t;
 const push=async()=>{clearTimeout(timer);timer=0;if(!uid||busy||gone===S.t)return;const t=S.t;gone=t;const{view,pend,...keep}=S;try{await F$.setDoc(F$.doc(db,'players',uid),{state:JSON.stringify(keep)})}catch{gone=0}};
 const touch=()=>{S.t=Date.now();save();if(uid&&!timer)timer=setTimeout(push,15000)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
-let posting=false,again=false;async function autopost(){if(!uid||!S.name)return;if(posting)return again=true;posting=true;
+let posting=false,again=false;async function autopost(force){if(!uid||!S.name||(offBoard&&!S.best&&force!==true))return;if(posting)return again=true;posting=true;
   try{await F$.setDoc(F$.doc(db,'scores',uid),{name:S.name,best:S.best,broke:S.broke,added:S.added,av:myAv()})}catch{tell('Your score didn’t save. Try again.')}posting=false;if(again){again=false;autopost()}}
 $('how3').onclick=()=>go('board');
 $('s-all').onclick=()=>{ftab=false;board()};$('s-fr').onclick=()=>{ftab=true;drop='';board();if(uid)loadFriends()};
@@ -588,7 +589,7 @@ $('google').onclick=()=>tryAuth(()=>F$.signInWithPopup(auth,new F$.GoogleAuthPro
 $('mail').onsubmit=e=>{e.preventDefault();tryAuth(()=>F$.signInWithEmailAndPassword(...cred()))};
 $('join').onclick=()=>{if($('mail').reportValidity())tryAuth(()=>F$.createUserWithEmailAndPassword(...cred()))};
 $('forgot').onclick=()=>{if(!$('em').reportValidity())return;tryAuth(async()=>{await F$.sendPasswordResetEmail(auth,$('em').value.trim())}).then(()=>{if(!$('say2').textContent)tell('Check your email for a reset link.')})};
-$('nameform').onsubmit=e=>{e.preventDefault();const n=$('nick').value.trim();if(!n)return tell('Type a nickname first.');S.name=n;touch();autopost();board();tell('Saved. That’s your name on the board.')};
+$('nameform').onsubmit=e=>{e.preventDefault();const n=$('nick').value.trim();if(!n)return tell('Type a nickname first.');S.name=n;touch();autopost(true);board();tell('Saved. That’s your name on the board.')};
 $('who').onclick=()=>{go('board');$('acct').scrollIntoView()};
 $('leave').onclick=()=>tryAuth(async()=>{await push();await F$.signOut(auth)});
 let sure=0;$('wipe').onclick=async()=>{const u=auth?.currentUser;if(!u||busy)return;
@@ -599,7 +600,7 @@ let sure=0;$('wipe').onclick=async()=>{const u=auth?.currentUser;if(!u||busy)ret
 const local=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 async function onUser(u){
   while(busy)await wait(200);if(auth.currentUser?.uid!==u?.uid)return;clearTimeout(timer);timer=0;
-  if(!u){if(uid){uid='';ppl=[];$('alist').innerHTML='';watchInvites();watchFriends();watchGrants();slot=KEY;gift={at:0,streak:0};const v=S.view;adopt(local(KEY));S.view=v;ui()}return board()}
+  if(!u){if(uid){uid='';ppl=[];$('alist').innerHTML='';watchInvites();watchFriends();watchGrants();watchMe();slot=KEY;gift={at:0,streak:0};const v=S.view;adopt(local(KEY));S.view=v;ui()}return board()}
   let c,g;try{[c,g]=await Promise.all(['players','daily'].map(k=>F$.getDoc(F$.doc(db,k,u.uid))))}catch{tell('Couldn’t load your account. Refresh to try again.');return}
   while(busy)await wait(200);if(auth.currentUser?.uid!==u.uid)return;
   let gave=false;if(!c.exists()&&from&&from!==u.uid)try{await F$.setDoc(F$.doc(db,'invites',u.uid),{by:from,at:F$.serverTimestamp(),ready:false,paid:false});gave=true}catch{}
@@ -608,7 +609,7 @@ async function onUser(u){
   const fresh=!o&&!mine,best=fresh?{...S}:o&&mine?((mine.t||0)>(o.t||0)?mine:o):o||mine;
   const d=g.exists()?g.data():null;gift={at:d?.at?.toMillis?.()||0,streak:d?.streak||0};
   if(fresh)try{localStorage.removeItem(KEY)}catch{}
-  uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;if(gave){S.chips+=JOIN;S.invited=1;S.plays=0}watchInvites();watchFriends();watchGrants();gone=fresh?0:best.t;ui();if(fresh||gave){touch();push()}
+  uid=u.uid;slot=KEY+'-'+uid;$('pw').value='';const v=S.view;adopt(best);S.view=v;if(gave){S.chips+=JOIN;S.invited=1;S.plays=0}watchInvites();watchFriends();watchGrants();watchMe();gone=fresh?0:best.t;ui();if(fresh||gave){touch();push()}
   ensureCode();if(wantF){const f=wantF;wantF='';try{localStorage.removeItem(FK)}catch{}if(!fresh){go('board')}ftab=true;board();setTimeout(()=>addFriend(f),700)}
   if(fresh)$('acct').scrollIntoView();tell(S.name?`Welcome back, ${S.name}.`:`Your account is ready.${gave?` You got ${fmt(JOIN)} extra chips from your friend.`:''} Pick a nickname to join the leaderboard.`);
 }
@@ -642,6 +643,9 @@ async function connect(){
   }catch{clearTimeout(slow);off()}
 }
 setInterval(()=>{if(!busy&&S.view==='lobby')board()},60000);
+let tag='';const fresher=async()=>{try{const e=(await fetch(location.pathname,{method:'HEAD',cache:'no-store'})).headers.get('etag');if(!e)return;if(!tag)tag=e;else if(e!==tag)$('newer').hidden=false}catch{}};
+fresher();setInterval(()=>{if(!document.hidden)fresher()},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
+$('newer').onclick=async()=>{while(busy)await wait(200);$('newer').disabled=true;await push();location.reload()};
 // controls
 const PLAY={slots,jack,wheel,fly,hilo};
 $('go').onclick=()=>{
