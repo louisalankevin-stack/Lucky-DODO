@@ -8,6 +8,9 @@ export default {
   appId: "1:957362147434:web:6339fb2bc6968632ab3a13",
   measurementId: "G-XD328FJ8G5",
 
+  // The account that can open the Manage players page (also set in firestore.rules).
+  admin: "luckydodo.help@gmail.com",
+
   // An email address players can write to. It is shown on the privacy page.
   contact: "luckydodo.help@gmail.com"
 };

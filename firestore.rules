@@ -3,9 +3,16 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function mine(uid) { return request.auth != null && request.auth.uid == uid; }
 
-    // Private progress: only the player can read or change it.
+    // The owner's account. It must be a verified email, so nobody can fake it with a password sign-up.
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email == 'luckydodo.help@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Private progress: the player reads and changes it, the owner can only read it.
     match /players/{uid} {
-      allow read: if mine(uid);
+      allow read: if mine(uid) || owner();
       allow create, update: if mine(uid)
         && request.resource.data.keys().hasOnly(['state'])
         && request.resource.data.state is string
@@ -77,6 +84,19 @@ service cloud.firestore {
         && request.resource.data.code is string
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid in request.resource.data.u
         && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid != request.auth.uid;
+    }
+
+    // Chips the owner gives or takes. The player's own game collects and deletes them.
+    match /grants/{id} {
+      allow read: if owner() || (request.auth != null && resource.data.to == request.auth.uid);
+      allow create: if owner()
+        && request.resource.data.keys().hasOnly(['to', 'chips', 'at'])
+        && request.resource.data.to is string
+        && request.resource.data.chips is number
+        && request.resource.data.chips >= -1000000000
+        && request.resource.data.chips <= 1000000000
+        && request.resource.data.at == request.time;
+      allow delete: if owner() || (request.auth != null && resource.data.to == request.auth.uid);
     }
 
     // Daily chips: one claim per 20 hours, timed by the server's clock.
