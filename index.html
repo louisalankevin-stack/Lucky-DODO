@@ -486,7 +486,7 @@ table();
 // dodo flight: a live chart that rescales as the multiplier grows
 let F=null,hist=[];
 // his wings: s runs from -1 (down) to 1 (up); null folds them for standing on the ground
-const pose=s=>{const f=s===null,W=(id,x,y,k,q)=>$(id).setAttribute('transform',`translate(${x} ${y}) rotate(${f?-34:q*12}) scale(${k} ${(f?-.42:Math.abs(.22+.78*q)<.24?(.22+.78*q<0?-.24:.24):.22+.78*q)*k})`);W('w1',46,56,f?1:1.32,s);W('w0',64,52,1.2,f?0:s);$('w0').setAttribute('opacity',f?0:1);$('legs').setAttribute('transform',f?'':'rotate(62 48 80)');$('bbody').setAttribute('transform',f?'':`translate(0 ${(-s*2.6).toFixed(1)})`)};
+const pose=s=>{const f=s===null,W=(id,x,y,k,q)=>$(id).setAttribute('transform',`translate(${x} ${y}) rotate(${f?-34:q*12}) scale(${k} ${(f?-.42:Math.abs(.22+.78*q)<.24?(.22+.78*q<0?-.24:.24):.22+.78*q)*k})`);W('w1',46,56,f?.72:.84,s);W('w0',60,52,.76,f?0:s);$('w0').setAttribute('opacity',f?0:1);$('legs').setAttribute('transform',f?'':'rotate(62 48 80)');$('bbody').setAttribute('transform',f?'':`translate(0 ${(-s*2.6).toFixed(1)})`)};
 const watching=()=>!!F?.out,endWatch=()=>{if(watching()){const e=Math.floor(F.end*100)/100;F=null;log(e)}};
 let K=null,flt=0;
 function markCash(px,py,b){const g=$('cashm');if(!K)return g.setAttribute('opacity',0);const x=px(K.t),y=py(K.m),lx=Math.max(8,Math.min(x-6,($('fly').clientWidth||360)-112)),ly=y+42>b-6?y-46:y+16;g.setAttribute('opacity',1);$('cashd').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);$('cashl').setAttribute('d',`M${x.toFixed(1)} ${y.toFixed(1)}V${b}`);$('casht').setAttribute('transform',`translate(${lx.toFixed(1)} ${ly.toFixed(1)})`)}
