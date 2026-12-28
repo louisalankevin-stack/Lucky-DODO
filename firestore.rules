@@ -111,13 +111,13 @@ service cloud.firestore {
         && code.matches('^[A-Z2-9]{5}$')
         && request.resource.data.keys().hasOnly(['host', 'game', 'round', 'seed', 'at'])
         && request.resource.data.host == request.auth.uid
-        && request.resource.data.game in ['wheel', 'jack', 'race', 'poker']
+        && request.resource.data.game in ['wheel', 'jack', 'poker']
         && request.resource.data.round == 0
         && request.resource.data.seed == ''
         && request.resource.data.at == request.time;
       allow update: if seated()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['game', 'round', 'seed', 'at'])
-        && request.resource.data.game in ['wheel', 'jack', 'race', 'poker']
+        && request.resource.data.game in ['wheel', 'jack', 'poker']
         && request.resource.data.seed is string
         && request.resource.data.seed.size() <= 60
         && request.resource.data.at == request.time
