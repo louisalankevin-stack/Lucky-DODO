@@ -116,7 +116,9 @@ service cloud.firestore {
         && request.resource.data.seed == ''
         && request.resource.data.at == request.time;
       allow update: if seated()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['game', 'round', 'seed', 'at'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['game', 'round', 'seed', 'at', 'sit', 'out'])
+        && (!('sit' in request.resource.data) || (request.resource.data.sit is string && request.resource.data.sit.size() <= 240))
+        && (!('out' in request.resource.data) || (request.resource.data.out is string && request.resource.data.out.size() <= 300))
         && request.resource.data.game in ['wheel', 'jack', 'poker', 'drop']
         && request.resource.data.seed is string
         && request.resource.data.seed.size() <= 60
@@ -139,7 +141,7 @@ service cloud.firestore {
           && request.resource.data.bets is string
           && request.resource.data.bets.size() <= 2000
           && request.resource.data.moves is string
-          && request.resource.data.moves.size() <= 24;
+          && request.resource.data.moves.size() <= 600;
         allow delete: if mine(uid);
       }
     }
