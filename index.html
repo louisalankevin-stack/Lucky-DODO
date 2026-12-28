@@ -214,7 +214,7 @@ main{max-width:1180px;margin:auto;padding:14px 16px 96px}
 .podium strong{font:400 30px/1 Chango,Outfit,sans-serif;display:block}.podium span{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .form{display:grid;gap:10px}.form label{font-weight:600;display:grid;gap:6px}#say2{color:var(--mint);font-weight:600}
 </style>
-<div id="ranks"><h1 style="font-size:36px">Leaderboard</h1><p style="color:var(--soft)">Ranked by the biggest win in a single play.</p>
+<div id="ranks"><h1 style="font-size:36px">Leaderboard</h1><style>#live{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-weight:600;margin-left:6px}#live::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;animation:beat 2s infinite}#live.no{color:var(--soft)}#live.no::before{animation:none}@keyframes beat{50%{opacity:.25}}</style><p style="color:var(--soft)">Ranked by the biggest win in a single play. <span id="live" class="no">Connecting</span></p>
 <style>.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--dark);border-radius:14px;padding:5px;margin-top:14px;max-width:420px}.seg button{background:none;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--gold);color:#3a1204;font-weight:800}
 #fbox{display:grid;gap:14px;margin-bottom:14px;background:linear-gradient(110deg,#6a1f7a,#c2255f)}#fbox p{color:#ffe3ef}#fcode{font:400 30px/1 Chango,Outfit,sans-serif;letter-spacing:.08em;color:#ffd98f}#fbox .mine,#fbox form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}#fbox button{background:var(--gold);color:#3a1204;font-weight:800;padding-inline:18px}#fbox input{text-transform:uppercase}#fsay{font-weight:600;color:#fff!important}
 @media(min-width:700px){#fin{grid-template-columns:1fr 1fr!important}}</style>
@@ -519,8 +519,11 @@ try{const f=(new URLSearchParams(location.search).get('f')||'').toUpperCase();if
 const other=l=>l.u.find(x=>x!==uid);
 const friendRows=()=>uid?[clean(uid,{...S,name:S.name||'You',av:myAv()}),...links.map(l=>{const o=other(l);return clean(o,{name:'No nickname yet',...fscore[o]})})].sort((a,b)=>b.best-a.best):[];
 let fT;const fsay=t=>{$('fsay').textContent=t;clearTimeout(fT);fT=setTimeout(()=>$('fsay').textContent='',9000)};
-async function loadFriends(){const who=uid;await Promise.all(links.map(async l=>{const o=other(l);try{const d=await F$.getDoc(F$.doc(db,'scores',o));if(d.exists())fscore[o]=d.data()}catch{}}));if(who===uid&&!busy)board()}
-const watchFriends=()=>{stopF?.();stopF=null;links=[];fscore={};drop='';if(uid)stopF=F$.onSnapshot(F$.query(F$.collection(db,'friends'),F$.where('u','array-contains',uid),F$.limit(MAXF)),s=>{links=s.docs.map(x=>({id:x.id,u:x.data().u}));loadFriends()},()=>{})};
+let stopFS=[],fDead=false;
+function loadFriends(){stopFS.forEach(f=>f());stopFS=[];fDead=false;const who=uid,ids=links.map(other);
+  for(let i=0;i<ids.length;i+=30){const part=ids.slice(i,i+30);stopFS.push(F$.onSnapshot(F$.query(F$.collection(db,'scores'),F$.where(F$.documentId(),'in',part)),s=>{if(who!==uid||(s.empty&&s.metadata.fromCache))return;part.forEach(k=>delete fscore[k]);s.docs.forEach(x=>fscore[x.id]=x.data());if(!busy)board()},()=>{fDead=true}))}
+  if(!busy)board()}
+const watchFriends=()=>{stopFS.forEach(f=>f());stopFS=[];fDead=false;stopF?.();stopF=null;links=[];fscore={};drop='';if(uid)stopF=F$.onSnapshot(F$.query(F$.collection(db,'friends'),F$.where('u','array-contains',uid),F$.limit(MAXF)),s=>{links=s.docs.map(x=>({id:x.id,u:x.data().u}));loadFriends()},()=>{stopF=null})};
 async function ensureCode(){if(!uid||S.code)return;const who=uid;for(let t=0;t<4;t++){const r=crypto.getRandomValues(new Uint32Array(6)),c=[...r].map(n=>ABC[n%ABC.length]).join('');
   try{await F$.setDoc(F$.doc(db,'codes',c),{uid:who});if(who!==uid)return;S.code=c;touch();if(!busy)board();return}catch{}}}
 async function addFriend(raw){const c=raw.trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(c))return fsay('A friend code has 6 letters and numbers.');
@@ -531,6 +534,7 @@ async function addFriend(raw){const c=raw.trim().toUpperCase();if(!/^[A-Z2-9]{6}
     const n=await F$.getDoc(F$.doc(db,'scores',o));tune(true);fsay(`Added ${n.exists()?clean(o,n.data()).name:'your friend'}. You’re on each other’s boards now.`)}catch{fsay('That didn’t work. Check your connection and try again.')}}
 const left=()=>gift.at?gift.at+20*HOUR-Date.now():0;
 function board(){
+  const up=state==='ok'&&navigator.onLine!==false;$('live').className=up?'':'no';$('live').textContent=up?'Live':state==='wait'?'Connecting':'Offline';
   invites();
   const note={wait:'Loading the board…',off:'The leaderboard can’t be reached right now.',ok:'No scores yet. The top spot is free.'}[state],L=all||[];
   document.querySelectorAll('.mini').forEach(e=>e.innerHTML=L.length?L.slice(0,5).map((p,i)=>rowOf(p,i)).join(''):`<p class="none">${note}</p>`);
@@ -556,7 +560,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
 let posting=false,again=false;async function autopost(force){if(!uid||!S.name||(offBoard&&!S.best&&force!==true))return;if(posting)return again=true;posting=true;
   try{await F$.setDoc(F$.doc(db,'scores',uid),{name:S.name,best:S.best,broke:S.broke,added:S.added,av:myAv()})}catch{tell('Your score didn’t save. Try again.')}posting=false;if(again){again=false;autopost()}}
 $('how3').onclick=()=>go('board');
-$('s-all').onclick=()=>{ftab=false;board()};$('s-fr').onclick=()=>{ftab=true;drop='';board();if(uid)loadFriends()};
+$('s-all').onclick=()=>{ftab=false;board()};$('s-fr').onclick=()=>{ftab=true;drop='';board()};
 $('fadd').onsubmit=async e=>{e.preventDefault();$('fgo').disabled=true;await addFriend($('fc').value);$('fgo').disabled=false};
 $('fshare').onclick=async()=>{if(!S.code)return ensureCode();const url=location.origin+location.pathname+'?f='+S.code,text=`Add me on Lucky Dodo and let’s see who wins bigger. My code is ${S.code}.`;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:'Lucky Dodo',text,url})}catch(e){if(e.name==='AbortError')return}
@@ -635,14 +639,17 @@ const CK='lucky-dodo-count';let stats=null,appRef=null;
 const counting=async on=>{try{localStorage.setItem(CK,on?'yes':'no')}catch{}$('count').hidden=true;
   try{if(stats)F$.setAnalyticsCollectionEnabled(stats,on);else if(on&&await F$.isSupported())stats=F$.getAnalytics(appRef)}catch{}};
 $('cyes').onclick=()=>counting(true);$('cno').onclick=()=>counting(false);$('ask').onclick=()=>$('count').hidden=false;
+let watchAll=null,allDead=false;
+setInterval(()=>{if(document.hidden||!watchAll)return;if(allDead)watchAll();if(uid&&!stopF)watchFriends();else if(uid&&fDead)loadFriends()},10000);
 async function connect(){
   const off=()=>{if(!all){state='off';if(!busy)board()}},slow=setTimeout(off,10000);
   try{const cfg=(await import('./config.js')).default;ADMIN=cfg?.admin||'';if(!cfg?.apiKey)throw 0;F$=await import('./firebase.js');
     const app=appRef=F$.initializeApp(cfg);if(cfg.measurementId){$('ask').hidden=false;let c=null;try{c=localStorage.getItem(CK)}catch{}c==='yes'?counting(true):c||($('count').hidden=false)}db=F$.getFirestore(app);auth=F$.getAuth(app);F$.onAuthStateChanged(auth,onUser);
-    F$.onSnapshot(F$.query(F$.collection(db,'scores'),F$.orderBy('best','desc'),F$.limit(20)),s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(slow);all=s.docs.map(x=>clean(x.id,x.data()));state='ok';if(!busy)board()},()=>{clearTimeout(slow);off()});
+    watchAll=()=>{allDead=false;F$.onSnapshot(F$.query(F$.collection(db,'scores'),F$.orderBy('best','desc'),F$.limit(20)),s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(slow);all=s.docs.map(x=>clean(x.id,x.data()));state='ok';if(!busy)board()},()=>{clearTimeout(slow);allDead=true;off()})};watchAll();
   }catch{clearTimeout(slow);off()}
 }
 setInterval(()=>{if(!busy&&S.view==='lobby')board()},60000);
+for(const e of['online','offline'])addEventListener(e,()=>{if(!busy)board()});
 let tag='';const fresher=async()=>{try{const e=(await fetch(location.pathname,{method:'HEAD',cache:'no-store'})).headers.get('etag');if(!e)return;if(!tag)tag=e;else if(e!==tag)$('newer').hidden=false}catch{}};
 fresher();setInterval(()=>{if(!document.hidden)fresher()},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 $('newer').onclick=async()=>{while(busy)await wait(200);$('newer').disabled=true;await push();location.reload()};
